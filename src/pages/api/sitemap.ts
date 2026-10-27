@@ -8,6 +8,8 @@ const pages = [
   { url: "/About", priority: "0.8", changefreq: "monthly" },
   { url: "/Contact", priority: "0.8", changefreq: "monthly" },
   { url: "/Products", priority: "0.7", changefreq: "weekly" },
+  { url: "/privacy-policy", priority: "0.3", changefreq: "yearly" },
+  { url: "/terms-of-service", priority: "0.3", changefreq: "yearly" },
 ];
 
 function generateSitemapXml(): string {

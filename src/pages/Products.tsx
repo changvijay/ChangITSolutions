@@ -5,10 +5,12 @@ import { ScrollReveal } from "@/components/ScrollReveal";
 import Script from "next/script";
 import NextLink from "next/link";
 import { useCalendlyPopup } from "@/hooks/useCalendlyPopup";
+import { useParticles } from "@/hooks/useParticles";
 
 const CALENDLY_URL = "https://calendly.com/changvijay54";
 
 const Products = () => {
+  const particles = useParticles(20, 3, 4);
   const { handleCalendlyLoaded, triggerCalendlyPopup } = useCalendlyPopup(CALENDLY_URL);
 
   const products = [
@@ -110,15 +112,15 @@ const Products = () => {
         <div className="absolute top-3/4 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }}></div>
 
         {/* Floating Particles */}
-        {Array.from({ length: 20 }).map((_, i) => (
+        {particles.map((p, i) => (
           <div
             key={i}
             className="absolute w-1 h-1 bg-white/20 rounded-full animate-float"
             style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 5}s`,
-              animationDuration: `${3 + Math.random() * 4}s`
+              left: `${p.left}%`,
+              top: `${p.top}%`,
+              animationDelay: `${p.delay}s`,
+              animationDuration: `${p.duration}s`
             }}
           />
         ))}

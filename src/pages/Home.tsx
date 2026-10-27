@@ -7,6 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { FloatingWhatsApp } from '@/components/FloatingWhatsApp';
 import { useEffect, useState, useRef, FormEvent } from 'react';
+import { useParticles } from '@/hooks/useParticles';
 import { ScrollReveal } from '@/components/ScrollReveal';
 import { GlassCard } from '@/components/GlassCard';
 import { Target } from 'lucide-react';
@@ -153,6 +154,7 @@ const technologies = [
 
 
 const Home = () => {
+  const particles = useParticles(30, 4, 4);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isHovered, setIsHovered] = useState(false);
   const [scrollY, setScrollY] = useState(0);
@@ -368,17 +370,17 @@ const Home = () => {
         <div className="absolute inset-0 overflow-hidden" style={{ transform: `translateY(${parallaxOffset}px)` }}>
           {/* Floating particles with varied sizes */}
           <div className="absolute inset-0">
-            {[...Array(30)].map((_, i) => (
+            {particles.map((p, i) => (
               <div
                 key={i}
                 className="absolute bg-white/20 rounded-full animate-float blur-sm"
                 style={{
-                  width: `${Math.random() * 4 + 2}px`,
-                  height: `${Math.random() * 4 + 2}px`,
-                  left: `${Math.random() * 100}%`,
-                  top: `${Math.random() * 100}%`,
-                  animationDelay: `${Math.random() * 5}s`,
-                  animationDuration: `${4 + Math.random() * 4}s`
+                  width: `${p.size}px`,
+                  height: `${p.size}px`,
+                  left: `${p.left}%`,
+                  top: `${p.top}%`,
+                  animationDelay: `${p.delay}s`,
+                  animationDuration: `${p.duration}s`
                 }}
               />
             ))}

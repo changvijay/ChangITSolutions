@@ -91,10 +91,10 @@ const Footer = () => {
             &copy; {currentYear} Chang Groups IT Solutions. All rights reserved.
           </p>
           <nav aria-label="Footer legal links" className="flex gap-6">
-            <Link href="/Contact" className="hover:text-background transition-colors">
+            <Link href="/privacy-policy" className="hover:text-background transition-colors">
               Privacy Policy
             </Link>
-            <Link href="/Contact" className="hover:text-background transition-colors">
+            <Link href="/terms-of-service" className="hover:text-background transition-colors">
               Terms of Service
             </Link>
           </nav>
