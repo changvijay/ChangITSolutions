@@ -3,6 +3,7 @@ import { Sparkles, CheckCircle2, ArrowRight, Users, BarChart3, CreditCard, BookO
 import TechStack from "@/components/TechStack";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import Script from "next/script";
+import Head from "next/head";
 import NextLink from "next/link";
 import { useCalendlyPopup } from "@/hooks/useCalendlyPopup";
 import { useParticles } from "@/hooks/useParticles";
@@ -98,6 +99,16 @@ const Products = () => {
 
   return (
     <div className="min-h-screen">
+      <Head>
+        <title>Products | Chang Groups — CRMPROMAX, SnapQ, Menu ProMax &amp; More</title>
+        <meta
+          name="description"
+          content="Ready-to-deploy software products from Chang Groups IT Solutions: CRMPROMAX CRM, LIC Webdesk Hub, SnapQ, Room Booking Pro and Menu ProMax. Customisable for your business."
+        />
+        <link rel="canonical" href="https://changtechs.com/Products" />
+        <meta property="og:url" content="https://changtechs.com/Products" />
+        <meta property="og:title" content="Products | Chang Groups IT Solutions" />
+      </Head>
 
       <Script
         src="https://assets.calendly.com/assets/external/widget.js"

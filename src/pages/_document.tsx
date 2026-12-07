@@ -69,9 +69,10 @@ export default function Document() {
   return (
     <Html lang="en">
       <Head>
-        {/* === Canonical & Charset === */}
+        {/* === Charset === */}
+        {/* Canonical, description and og:url are set per page via next/head.
+            A site-wide canonical here pointed every page at the homepage. */}
         <meta charSet="UTF-8" />
-        <link rel="canonical" href={SITE_URL} />
 
         {/* === Favicons === */}
         <link rel="icon" type="image/png" sizes="32x32" href="/logo.png" />
@@ -82,10 +83,6 @@ export default function Document() {
 
         {/* === Primary Meta Tags === */}
         <meta
-          name="description"
-          content="Chang Groups IT Solutions — Expert custom software development company. We build CRM systems, ERP platforms, web apps, AI integrations & mobile apps that drive real business growth. Free consultation available."
-        />
-        <meta
           name="keywords"
           content="custom software development, CRM development, ERP system, web application development, AI integration, mobile app development, IT consulting, business intelligence, cloud solutions, digital transformation, React development, Node.js, custom CRM software, enterprise software, SaaS development"
         />
@@ -95,7 +92,6 @@ export default function Document() {
 
         {/* === Open Graph / Facebook === */}
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={SITE_URL} />
         <meta property="og:site_name" content={SITE_NAME} />
         <meta
           property="og:title"

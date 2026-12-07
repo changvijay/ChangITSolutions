@@ -179,7 +179,7 @@ const Navbar = () => {
           ))}
           <div className="pt-4 px-4 space-y-3">
 
-            <Link href="/contact" className="block">
+            <Link href="/Contact" className="block">
               <Button className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 font-semibold">
                 Get Started
               </Button>
