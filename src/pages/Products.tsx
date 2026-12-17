@@ -1,22 +1,22 @@
-import { Button } from "@/components/ui/button";
 import { Sparkles, CheckCircle2, ArrowRight, Users, BarChart3, CreditCard, BookOpen, Utensils, Star, Zap, Shield, Rocket, Globe, TrendingUp } from "lucide-react";
 import TechStack from "@/components/TechStack";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import HeroSplit, { HeroActions, HeroLede, HeroPill, heroTitleStyle } from "@/components/launch/HeroSplit";
 import Script from "next/script";
+import Seo from "@/components/Seo";
+import { BRAND, ORG_ID, SITE_URL, WEBSITE_ID } from "@/lib/site";
 import NextLink from "next/link";
 import { useCalendlyPopup } from "@/hooks/useCalendlyPopup";
-import { useParticles } from "@/hooks/useParticles";
 
 const CALENDLY_URL = "https://calendly.com/changvijay54";
 
 const Products = () => {
-  const particles = useParticles(20, 3, 4);
   const { handleCalendlyLoaded, triggerCalendlyPopup } = useCalendlyPopup(CALENDLY_URL);
 
   const products = [
     {
       id: 1,
-      name: "LIC Wendesk Hub",
+      name: "LIC Webdesk Hub",
       icon: Users,
       description: "Dynamic platform connecting LIC agents with clients with full content control",
       features: [
@@ -98,687 +98,384 @@ const Products = () => {
 
   return (
     <div className="min-h-screen">
-
+      <Seo
+        title={`Software Products: CRM, Booking & Menu Apps | ${BRAND}`}
+        description="Ready-to-use software products from Chang IT Solutions, Bengaluru: LIC agent CRM, restaurant menu, room booking and business management apps you can customise."
+        path="/Products"
+        schema={[
+          {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "@id": `${SITE_URL}/Products#webpage`,
+            url: `${SITE_URL}/Products`,
+            name: `Software Products | ${BRAND}`,
+            inLanguage: "en",
+            isPartOf: { "@id": WEBSITE_ID },
+            about: { "@id": ORG_ID },
+            breadcrumb: {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+                { "@type": "ListItem", position: 2, name: "Products", item: `${SITE_URL}/Products` },
+              ],
+            },
+          },
+        ]}
+      />
       <Script
         src="https://assets.calendly.com/assets/external/widget.js"
         strategy="afterInteractive"
         onLoad={handleCalendlyLoaded}
       />
-      {/* Enhanced Hero Section */}
-      <section className="relative min-h-screen pt-20 overflow-hidden bg-gradient-to-br from-slate-900 via-blue-900 to-purple-900">
-        {/* Animated Background Elements */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(59,130,246,0.1),transparent_50%)] animate-pulse"></div>
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-float"></div>
-        <div className="absolute top-3/4 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '2s' }}></div>
 
-        {/* Floating Particles */}
-        {particles.map((p, i) => (
-          <div
-            key={i}
-            className="absolute w-1 h-1 bg-white/20 rounded-full animate-float"
-            style={{
-              left: `${p.left}%`,
-              top: `${p.top}%`,
-              animationDelay: `${p.delay}s`,
-              animationDuration: `${p.duration}s`
-            }}
-          />
-        ))}
-
-        <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 pt-20">
-          <div className="text-center max-w-5xl mx-auto">
-            <div>
-              <div className="inline-flex items-center px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white mb-6">
-                <Star className="w-4 h-4 mr-2 text-yellow-400" />
-                <span className="text-sm font-medium">Industry-Leading Solutions</span>
-              </div>
+      {/* ── Hero: five satellites in orbit, one per product ── */}
+      <HeroSplit
+        lines={[{ cmd: "./deploy_solution.sh" }, ...products.map((p) => ({ label: p.name, value: "Ready" }))]}
+      >
+        <HeroPill>
+          <Star className="h-4 w-4 text-[#f5b700]" aria-hidden="true" />
+          <span>Industry-Leading Solutions</span>
+        </HeroPill>
+        <h1 className="lx-focus mb-7">
+          <span className="lx-display pb-[0.06em] text-white" style={{ ["--i" as string]: 0, ...heroTitleStyle }}>Transform Your</span>
+          <span className="lx-display pb-[0.06em] text-white" style={{ ["--i" as string]: 1, ...heroTitleStyle }}>
+            <span className="hx-accent">Business Today</span>
+          </span>
+        </h1>
+        <HeroLede>
+          Discover our suite of innovative products designed to revolutionize your operations,
+          boost efficiency, and accelerate growth across every aspect of your business.
+        </HeroLede>
+        <HeroActions>
+          <a href="#product-suite" className="lx-btn lx-btn--light">
+            <span>Explore Products</span>
+            <ArrowRight aria-hidden="true" />
+          </a>
+          <button type="button" className="lx-btn lx-btn--ghost">
+            Watch Demo
+          </button>
+        </HeroActions>
+        <dl className="lx-rise mt-12 grid max-w-[460px] grid-cols-3 divide-x divide-white/10" style={{ ["--d" as string]: "620ms" }}>
+          {[
+            ["50+", "Happy Clients"],
+            ["99.9%", "Uptime"],
+            ["24/7", "Support"],
+          ].map(([value, label]) => (
+            <div key={label} className="flex flex-col-reverse px-4 first:pl-0">
+              <dt className="text-[13px] text-[#a1a1a6]">{label}</dt>
+              <dd className="lx-stat !text-[clamp(1.6rem,2.6vw,2.1rem)] text-white">{value}</dd>
             </div>
+          ))}
+        </dl>
+      </HeroSplit>
 
-            <h1 className="text-6xl sm:text-7xl lg:text-8xl font-bold text-white mb-8 leading-tight">
-              Transform Your
-              <span className="block bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-                Business Today
+      {/* ── Product suite ── */}
+      <section id="product-suite" className="lx-section lx-paper scroll-mt-16">
+        <div className="lx-wrap">
+          <ScrollReveal className="lx-intro !max-w-[900px]">
+            <span className="lx-eyebrow inline-flex items-center gap-2">
+              <Zap className="h-4 w-4" aria-hidden="true" />
+              <span>Premium Product Portfolio</span>
+            </span>
+            <div className="mb-4 flex items-center justify-center gap-3 font-display text-[13px] font-bold text-[var(--mist)]" aria-hidden="true">
+              <span>01</span><span className="h-px w-10 bg-black/15" /><span>05</span>
+            </div>
+            <h2 className="lx-h2 mb-6">
+              Our{" "}
+              <span>
+                <span>Product Suite</span>
               </span>
-            </h1>
-
-            <p className="text-xl sm:text-2xl text-white/80 mb-12 max-w-4xl mx-auto leading-relaxed">
-              Discover our suite of innovative products designed to revolutionize your operations,
-              boost efficiency, and accelerate growth across every aspect of your business.
+            </h2>
+            <p className="lx-lede mx-auto mb-12 max-w-[56ch]">
+              <span>Comprehensive solutions</span> engineered with precision to{" "}
+              <span>transform your business operations</span>{" "}
+              and drive unprecedented growth across all industries
             </p>
-
-            <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
-              <button className="group relative px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full text-white font-semibold text-lg overflow-hidden hover:scale-105 transition-all duration-300 shadow-2xl">
-                <span className="relative z-10 flex items-center">
-                  Explore Products
-                  <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-                </span>
-                <div className="absolute inset-0 bg-gradient-to-r from-purple-600 to-pink-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              </button>
-              <button className="px-8 py-4 border-2 border-white/30 rounded-full text-white font-semibold text-lg hover:bg-white/10 hover:border-white/50 transition-all duration-300 backdrop-blur-sm">
-                Watch Demo
-              </button>
-            </div>
-
-            {/* Stats */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-3xl mx-auto">
-              <div className="text-center">
-                <div className="text-4xl font-bold text-white mb-2">50+</div>
-                <div className="text-white/70">Happy Clients</div>
-              </div>
-              <div className="text-center">
-                <div className="text-4xl font-bold text-white mb-2">99.9%</div>
-                <div className="text-white/70">Uptime</div>
-              </div>
-              <div className="text-center">
-                <div className="text-4xl font-bold text-white mb-2">24/7</div>
-                <div className="text-white/70">Support</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Scroll Indicator */}
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-          <div className="w-6 h-10 border-2 border-white/50 rounded-full flex justify-center">
-            <div className="w-1 h-3 bg-white/70 rounded-full mt-2 animate-pulse" />
-          </div>
-        </div>
-      </section>
-
-      {/* Products Showcase */}
-      <section className="py-32 bg-gradient-to-b from-slate-50 to-white relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(59,130,246,0.05),transparent_50%)]"></div>
-
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <ScrollReveal animation="fade" delay={200}>
-            <div className="text-center mb-24 relative">
-              {/* Decorative Elements */}
-              <div className="absolute -top-10 left-1/2 transform -translate-x-1/2 w-40 h-1 bg-gradient-to-r from-transparent via-blue-500 to-transparent opacity-30" />
-
-              <div className="relative inline-block mb-8">
-                <div className="inline-flex items-center px-6 py-3 rounded-full bg-gradient-to-r from-blue-100 to-purple-100 text-blue-700 shadow-lg border border-blue-200/50 relative overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-r from-blue-50/80 via-purple-50/80 to-pink-50/80 opacity-0 hover:opacity-100 transition-opacity duration-300" />
-                  <Zap className="w-5 h-5 mr-3 relative z-10 animate-pulse" />
-                  <span className="font-semibold relative z-10">Premium Product Portfolio</span>
-                  <div className="ml-2 w-2 h-2 bg-green-500 rounded-full animate-ping relative z-10" />
+            <div className="mx-auto flex max-w-[520px] items-center justify-center gap-8 sm:gap-12">
+              {[
+                ["5+", "Products"],
+                ["50+", "Features"],
+                ["100%", "Success Rate"],
+              ].map(([value, label]) => (
+                <div key={label}>
+                  <div className="lx-stat !text-[clamp(1.75rem,3.4vw,2.5rem)]">{value}</div>
+                  <div className="lx-muted text-[14px]">{label}</div>
                 </div>
-                {/* Badge Glow */}
-                <div className="absolute inset-0 bg-gradient-to-r from-blue-400/20 to-purple-400/20 rounded-full blur-xl scale-150 opacity-0 hover:opacity-100 transition-opacity duration-500" />
-              </div>
-
-              <div className="relative mb-8">
-                <h2 className="text-6xl sm:text-7xl lg:text-8xl font-bold text-foreground mb-4 leading-tight">
-                  Our{" "}
-                  <span className="relative inline-block">
-                    <span className="text-gradient">Product Suite</span>
-                    {/* Underline Animation */}
-                    <div className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 transform scale-x-0 origin-left transition-transform duration-700 delay-500 group-hover:scale-x-100" />
-                  </span>
-                </h2>
-
-                {/* Floating Numbers */}
-                <div className="absolute -top-8 -left-8 text-8xl font-bold text-blue-500/5 select-none animate-float">01</div>
-                <div className="absolute -top-4 -right-12 text-6xl font-bold text-purple-500/5 select-none animate-float" style={{ animationDelay: '1s' }}>05</div>
-              </div>
-
-              <div className="relative max-w-4xl mx-auto">
-                <p className="text-2xl text-muted-foreground leading-relaxed mb-8">
-                  <span className="font-semibold text-foreground">Comprehensive solutions</span> engineered with precision to{" "}
-                  <span className="text-gradient font-semibold">transform your business operations</span>{" "}
-                  and drive unprecedented growth across all industries
-                </p>
-
-                {/* Statistics Row */}
-                <div className="flex justify-center items-center space-x-8 mt-8">
-                  <div className="text-center group cursor-pointer">
-                    <div className="text-3xl font-bold text-blue-600 mb-1 group-hover:scale-110 transition-transform duration-300">5+</div>
-                    <div className="text-sm text-muted-foreground group-hover:text-foreground transition-colors duration-300">Products</div>
-                  </div>
-                  <div className="w-px h-8 bg-gradient-to-b from-transparent via-gray-300 to-transparent" />
-                  <div className="text-center group cursor-pointer">
-                    <div className="text-3xl font-bold text-purple-600 mb-1 group-hover:scale-110 transition-transform duration-300">50+</div>
-                    <div className="text-sm text-muted-foreground group-hover:text-foreground transition-colors duration-300">Features</div>
-                  </div>
-                  <div className="w-px h-8 bg-gradient-to-b from-transparent via-gray-300 to-transparent" />
-                  <div className="text-center group cursor-pointer">
-                    <div className="text-3xl font-bold text-pink-600 mb-1 group-hover:scale-110 transition-transform duration-300">100%</div>
-                    <div className="text-sm text-muted-foreground group-hover:text-foreground transition-colors duration-300">Success Rate</div>
-                  </div>
-                </div>
-              </div>
+              ))}
             </div>
           </ScrollReveal>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-10 mb-20">
+          <div className="grid grid-cols-1 gap-x-5 gap-y-10 md:grid-cols-2 lg:grid-cols-6">
             {products.map((product, index) => {
               const IconComponent = product.icon;
+              const span = index < 2 ? "lg:col-span-3" : "lg:col-span-2";
               return (
-                <ScrollReveal
-                  key={product.id}
-                  animation="scale"
-                  delay={index * 200}
-                >
-                  <div className="group relative bg-white rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-700 overflow-hidden hover:-translate-y-2 border border-gray-200/50">
-                    {/* Folder Tab */}
-                    <div className="relative">
-                      {/* Folder Tab Design */}
-                      <div className={`relative bg-gradient-to-r ${product.gradient} rounded-t-2xl h-12 flex items-center px-6`}>
-                        <div className="absolute -bottom-0 left-0 right-0 h-3 bg-gradient-to-b from-black/10 to-transparent"></div>
-
-                        {/* Tab Content */}
-                        <div className="flex items-center space-x-3 relative z-10">
-                          <div className="w-6 h-6 bg-white/30 rounded-md flex items-center justify-center">
-                            <div className="w-3 h-3 bg-white/70 rounded-sm"></div>
-                          </div>
-                          <span className="text-white font-bold text-sm tracking-wider">{product.name.toUpperCase()}</span>
-                        </div>
-                      </div>
-
-                      {/* Folder Body */}
-                      <div className="bg-white border-t-4 border-gray-100 p-6">
-                        {/* File Header */}
-                        <div className="flex items-center justify-between mb-6 pb-4 border-b border-gray-100">
-                          <div className="flex items-center space-x-3">
-                            <div className={`p-3 bg-gradient-to-br ${product.gradient} rounded-xl shadow-lg group-hover:scale-110 transition-transform duration-300`}>
-                              <IconComponent className="h-6 w-6 text-white" />
-                            </div>
-                            <div>
-                              <h3 className="text-xl font-bold text-gray-800 group-hover:text-blue-600 transition-colors duration-300">
-                                {product.name}
-                              </h3>
-                              <div className="flex items-center space-x-2 mt-1">
-                                <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                                <span className="text-xs text-gray-500 font-medium">ACTIVE PROJECT</span>
-                              </div>
-                            </div>
-                          </div>
-
-                          {/* File Actions */}
-                          <div className="flex items-center space-x-2">
-                            <button className="w-8 h-8 bg-gray-100 hover:bg-gray-200 rounded-lg flex items-center justify-center transition-colors duration-200">
-                              <div className="w-1 h-1 bg-gray-600 rounded-full"></div>
-                              <div className="w-1 h-1 bg-gray-600 rounded-full ml-0.5"></div>
-                              <div className="w-1 h-1 bg-gray-600 rounded-full ml-0.5"></div>
-                            </button>
-                          </div>
-                        </div>
-
-                        {/* File Description */}
-                        <div className="mb-6">
-                          <p className="text-gray-600 leading-relaxed text-sm bg-gray-50 p-4 rounded-lg border-l-4 border-blue-200">
-                            📄 {product.description}
-                          </p>
-                        </div>
-
-                        {/* File Structure */}
-                        <div className="mb-6">
-                          <div className="flex items-center mb-4">
-                            <div className="w-5 h-5 bg-yellow-100 rounded flex items-center justify-center mr-2">
-                              <div className="text-xs">📁</div>
-                            </div>
-                            <span className="font-semibold text-gray-700 text-sm">Features Directory</span>
-                          </div>
-
-                          <ul className="space-y-2 ml-7">
-                            {product.features.map((feature, idx) => (
-                              <li
-                                key={idx}
-                                className="group/file flex items-start space-x-3 p-2 rounded-lg hover:bg-blue-50 transition-all duration-200"
-                                style={{ animationDelay: `${idx * 100}ms` }}
-                              >
-                                <div className="flex items-center space-x-2 min-w-0 flex-1">
-                                  {/* File Icon */}
-                                  <div className="w-4 h-4 bg-blue-100 rounded flex items-center justify-center group-hover/file:bg-blue-200 transition-colors duration-200">
-                                    <div className="text-xs">📋</div>
-                                  </div>
-
-                                  {/* File Name */}
-                                  <span className="text-sm text-gray-600 group-hover/file:text-blue-700 font-medium transition-colors duration-200 truncate">
-                                    {feature.toLowerCase().replace(/\s+/g, '_')}.config
-                                  </span>
-
-                                  {/* File Status */}
-                                  <div className="flex items-center space-x-1">
-                                    <div className="w-1.5 h-1.5 bg-green-500 rounded-full opacity-0 group-hover/file:opacity-100 transition-opacity duration-200"></div>
-                                    <span className="text-xs text-gray-400 opacity-0 group-hover/file:opacity-100 transition-opacity duration-200">
-                                      Ready
-                                    </span>
-                                  </div>
-                                </div>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-
-                        {/* File Actions Bar */}
-                        <div className="bg-gray-50 rounded-lg p-4 border">
-                          <div className="flex items-center justify-between mb-3">
-                            <div className="flex items-center space-x-2">
-                              <div className="w-3 h-3 bg-red-400 rounded-full"></div>
-                              <div className="w-3 h-3 bg-yellow-400 rounded-full"></div>
-                              <div className="w-3 h-3 bg-green-400 rounded-full"></div>
-                            </div>
-                            <div className="text-xs text-gray-500 font-mono">
-                              {product.features.length} files • Last modified: 2 hours ago
-                            </div>
-                          </div>
-
-                          <button className="group/btn relative w-full py-3 bg-gradient-to-r from-gray-800 to-gray-900 text-white font-semibold text-sm rounded-lg overflow-hidden hover:scale-[1.02] transition-all duration-300 shadow-lg">
-                            {/* Terminal Style Button */}
-                            <div className={`absolute inset-0 bg-gradient-to-r ${product.gradient} opacity-0 group-hover/btn:opacity-100 transition-opacity duration-500`} />
-
-                            <span className="relative z-10 flex items-center justify-center font-mono">
-                              <span className="mr-2">$ ./deploy_solution.sh</span>
-                              <ArrowRight className="h-4 w-4 group-hover/btn:translate-x-1 transition-transform duration-300" />
-                            </span>
-
-                            {/* Terminal Cursor */}
-                            <div className="absolute right-4 top-1/2 transform -translate-y-1/2 w-1 h-4 bg-green-400 opacity-0 group-hover/btn:opacity-100 group-hover/btn:animate-pulse transition-opacity duration-300"></div>
-                          </button>
-                        </div>
-                      </div>
+                <ScrollReveal key={product.id} animation="scale" delay={(index % 3) * 110} className={`${span} ${index === 4 ? "md:col-span-2 lg:col-span-2" : ""}`}>
+                  <article className="group flex h-full flex-col">
+                    {/* Folder tab */}
+                    <div className="relative z-[1] -mb-px inline-flex w-fit items-center gap-2 rounded-t-[16px] bg-white px-5 pb-2.5 pt-3">
+                      <span className="h-2 w-2 rounded-full bg-[var(--lagoon)]" aria-hidden="true" />
+                      <span className="text-[12px] font-semibold tracking-[0.02em] text-[var(--graphite)]">{product.name.toUpperCase()}</span>
                     </div>
 
-                    {/* Folder Shadow */}
-                    <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/5 pointer-events-none rounded-2xl"></div>
+                    {/* Folder body */}
+                    <div className="lx-tile lx-spot flex flex-1 flex-col !rounded-tl-none transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:-translate-y-1.5">
+                      <div className="mb-6 flex items-start justify-between gap-4">
+                        <div className="flex items-center gap-4">
+                          <span className="lx-icon lx-icon--lagoon !h-14 !w-14 !rounded-[18px]"><IconComponent aria-hidden="true" /></span>
+                          <div>
+                            <h3 className="lx-h3">{product.name}</h3>
+                            <div className="mt-1 flex items-center gap-2">
+                              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-500" aria-hidden="true" />
+                              <span className="text-[11px] font-semibold tracking-[0.06em] text-green-700">ACTIVE PROJECT</span>
+                            </div>
+                          </div>
+                        </div>
+                        <span className="mt-2 flex gap-1" aria-hidden="true">
+                          <i className="h-1 w-1 rounded-full bg-black/30" />
+                          <i className="h-1 w-1 rounded-full bg-black/30" />
+                          <i className="h-1 w-1 rounded-full bg-black/30" />
+                        </span>
+                      </div>
 
-                    {/* Hover Glow Effect */}
-                    <div className={`absolute -inset-1 bg-gradient-to-r ${product.gradient} rounded-2xl blur-sm opacity-0 group-hover:opacity-30 transition-opacity duration-500 -z-10`} />
-                  </div>
+                      <p className="lx-muted mb-6">📄 {product.description}</p>
+
+                      <div className="mb-6 rounded-[18px] bg-[var(--paper)] p-4">
+                        <div className="mb-3 flex items-center gap-2 text-[13px] font-semibold">
+                          <span aria-hidden="true">📁</span>
+                          <span>Features Directory</span>
+                        </div>
+                        <ul className="space-y-1">
+                          {product.features.map((feature, idx) => (
+                            <li key={idx} className="flex items-center gap-2.5 rounded-lg px-2 py-1.5 font-mono text-[12.5px] transition-colors hover:bg-white">
+                              <span aria-hidden="true">📋</span>
+                              <span className="min-w-0 flex-1 truncate text-[var(--graphite)]">
+                                {feature.toLowerCase().replace(/\s+/g, '_')}.config
+                              </span>
+                              <span className="flex items-center gap-1.5 text-[11px] font-sans font-medium text-green-700">
+                                <span className="h-1.5 w-1.5 rounded-full bg-green-500" aria-hidden="true" />
+                                Ready
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="mt-auto">
+                        <div className="lx-muted mb-4 text-[12px]">
+                          {product.features.length} files • Last modified: 2 hours ago
+                        </div>
+                        <button
+                          type="button"
+                          onClick={triggerCalendlyPopup}
+                          className="lx-btn lx-btn--block !justify-between !rounded-[14px] !bg-[var(--graphite)] font-mono !text-[14px] !font-medium"
+                        >
+                          <span>$ ./deploy_solution.sh</span>
+                          <ArrowRight aria-hidden="true" />
+                        </button>
+                      </div>
+                    </div>
+                  </article>
                 </ScrollReveal>
               );
             })}
           </div>
 
-          {/* Interactive Product Comparison */}
-          <ScrollReveal animation="slide-up" delay={600}>
-            <div className="relative bg-gradient-to-br from-gray-900 via-blue-900 to-indigo-900 rounded-3xl p-12 text-white overflow-hidden">
-              {/* Background Effects */}
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_80%,rgba(59,130,246,0.2),transparent_70%)]" />
-              <div className="absolute top-0 right-0 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl -translate-y-32 translate-x-32" />
-
-              <div className="relative z-10">
-                <div className="text-center mb-12">
-                  <h3 className="text-4xl font-bold mb-4">
-                    Why Choose Our <span className="text-gradient">Product Suite?</span>
-                  </h3>
-                  <p className="text-xl text-white/80 max-w-3xl mx-auto">
-                    Every product is built with enterprise-grade technology and designed for maximum impact
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                  {[
-                    {
-                      icon: "🚀",
-                      title: "Lightning Fast",
-                      description: "Sub-second response times with 99.9% uptime guarantee",
-                      metric: "10x Faster"
-                    },
-                    {
-                      icon: "🔒",
-                      title: "Bank-Grade Security",
-                      description: "End-to-end encryption with SOC 2 compliance",
-                      metric: "256-bit SSL"
-                    },
-                    {
-                      icon: "📈",
-                      title: "Scalable Growth",
-                      description: "From startup to enterprise, grows with your business",
-                      metric: "Unlimited Scale"
-                    }
-                  ].map((item, index) => (
-                    <div key={index} className="group relative text-center p-6 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 hover:bg-white/10 hover:scale-105 transition-all duration-500">
-                      <div className="text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">
-                        {item.icon}
-                      </div>
-                      <h4 className="text-xl font-bold mb-3 group-hover:text-blue-300 transition-colors duration-300">
-                        {item.title}
-                      </h4>
-                      <p className="text-white/70 mb-4 leading-relaxed group-hover:text-white/90 transition-colors duration-300">
-                        {item.description}
-                      </p>
-                      <div className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-full border border-blue-400/30">
-                        <span className="text-sm font-bold text-blue-300">{item.metric}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Call to Action */}
-                <div className="text-center mt-12">
-                  <button className="group relative px-8 py-4 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 rounded-2xl font-bold text-lg overflow-hidden hover:scale-105 transition-all duration-300 shadow-2xl">
-                    <span className="relative z-10 flex items-center">
-                      View All Products
-                      <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform duration-300" />
-                    </span>
-                    <div className="absolute inset-0 bg-gradient-to-r from-pink-500 to-blue-500 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  </button>
-                </div>
+          {/* Why choose the suite */}
+          <ScrollReveal className="mt-16">
+            <div className="lx-tile lx-tile--dark lx-grain relative !p-[clamp(28px,5vw,72px)]">
+              <div className="mb-14 text-center">
+                <h3 className="lx-h2 lx-titanium mb-4 !text-[clamp(1.75rem,3.6vw,3rem)]">
+                  Why Choose Our <span>Product Suite?</span>
+                </h3>
+                <p className="lx-muted mx-auto max-w-[52ch]">
+                  Every product is built with enterprise-grade technology and designed for maximum impact
+                </p>
+              </div>
+              <div className="mb-14 grid grid-cols-1 gap-10 md:grid-cols-3">
+                {[
+                  { icon: "🚀", title: "Lightning Fast", description: "Sub-second response times with 99.9% uptime guarantee", metric: "10x Faster" },
+                  { icon: "🔒", title: "Bank-Grade Security", description: "End-to-end encryption with SOC 2 compliance", metric: "256-bit SSL" },
+                  { icon: "📈", title: "Scalable Growth", description: "From startup to enterprise, grows with your business", metric: "Unlimited Scale" }
+                ].map((item, index) => (
+                  <div key={index} className="text-center">
+                    <div className="mb-5 text-4xl" aria-hidden="true">{item.icon}</div>
+                    <h4 className="mb-2 text-[19px] font-semibold tracking-[-0.02em]">{item.title}</h4>
+                    <p className="lx-muted mb-5 text-[15px]">{item.description}</p>
+                    <span className="lx-chip">{item.metric}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="text-center">
+                <a href="#product-suite" className="lx-btn lx-btn--light">
+                  <span>View All Products</span>
+                  <ArrowRight aria-hidden="true" />
+                </a>
               </div>
             </div>
           </ScrollReveal>
         </div>
       </section>
 
-      {/* Why Choose Us Section */}
-      <section className="py-32 bg-gradient-to-b from-white to-blue-50 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(59,130,246,0.08),transparent_50%)]"></div>
-
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <ScrollReveal animation="slide-up" delay={200}>
-            <div className="text-center mb-20">
-              <div className="inline-flex items-center px-6 py-3 rounded-full bg-blue-100 text-blue-700 mb-8">
-                <Star className="w-5 h-5 mr-2 text-yellow-500" />
-                <span className="font-medium">Why Choose Our Solutions</span>
-              </div>
-              <h2 className="text-5xl sm:text-6xl font-bold text-foreground mb-8">
-                Built for <span className="text-gradient">Excellence</span>
-              </h2>
-              <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-                Every product in our suite is crafted with precision, backed by cutting-edge technology,
-                and designed to deliver measurable business impact from day one.
-              </p>
-            </div>
+      {/* ── Built for excellence ── */}
+      <section className="lx-section lx-white">
+        <div className="lx-wrap">
+          <ScrollReveal className="lx-intro">
+            <span className="lx-eyebrow inline-flex items-center gap-2">
+              <Star className="h-4 w-4" aria-hidden="true" />
+              <span>Why Choose Our Solutions</span>
+            </span>
+            <h2 className="lx-h2 mb-6">
+              Built for <span>Excellence</span>
+            </h2>
+            <p className="lx-lede mx-auto max-w-[56ch]">
+              Every product in our suite is crafted with precision, backed by cutting-edge technology,
+              and designed to deliver measurable business impact from day one.
+            </p>
           </ScrollReveal>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 mb-20">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {[
-              {
-                icon: Zap,
-                title: "Lightning Fast Performance",
-                description: "Optimized architecture delivers 10x faster response times with 99.9% uptime guarantee",
-                features: ["Sub-second load times", "Auto-scaling infrastructure", "CDN optimization", "Real-time sync"],
-                gradient: "from-yellow-400 to-orange-500"
-              },
-              {
-                icon: Shield,
-                title: "Enterprise Security",
-                description: "Bank-grade security with end-to-end encryption and compliance certifications",
-                features: ["256-bit encryption", "SOC 2 certified", "GDPR compliant", "Multi-factor auth"],
-                gradient: "from-green-400 to-teal-500"
-              },
-              {
-                icon: TrendingUp,
-                title: "Scalable Growth",
-                description: "Built to grow with your business from startup to enterprise level operations",
-                features: ["Unlimited users", "API integrations", "Custom workflows", "Advanced analytics"],
-                gradient: "from-purple-400 to-pink-500"
-              }
+              { icon: Zap, title: "Lightning Fast Performance", description: "Optimized architecture delivers 10x faster response times with 99.9% uptime guarantee", features: ["Sub-second load times", "Auto-scaling infrastructure", "CDN optimization", "Real-time sync"] },
+              { icon: Shield, title: "Enterprise Security", description: "Bank-grade security with end-to-end encryption and compliance certifications", features: ["256-bit encryption", "SOC 2 certified", "GDPR compliant", "Multi-factor auth"] },
+              { icon: TrendingUp, title: "Scalable Growth", description: "Built to grow with your business from startup to enterprise level operations", features: ["Unlimited users", "API integrations", "Custom workflows", "Advanced analytics"] }
             ].map((item, index) => {
               const IconComponent = item.icon;
               return (
-                <ScrollReveal key={index} animation="slide-up" delay={index * 200 + 400}>
-                  <div className="group relative bg-white rounded-3xl p-8 shadow-xl hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
-                    {/* Icon */}
-                    <div className={`w-20 h-20 bg-gradient-to-r ${item.gradient} rounded-2xl flex items-center justify-center mb-8 mx-auto group-hover:scale-110 transition-transform duration-300 shadow-lg`}>
-                      <IconComponent className="w-10 h-10 text-white" />
-                    </div>
-
-                    <h3 className="text-2xl font-bold text-foreground mb-4 text-center group-hover:text-blue-600 transition-colors duration-300">
-                      {item.title}
-                    </h3>
-
-                    <p className="text-muted-foreground text-center mb-8 leading-relaxed">
-                      {item.description}
-                    </p>
-
+                <ScrollReveal key={index} delay={index * 110}>
+                  <article className="lx-tile lx-tile--lift lx-spot h-full">
+                    <span className="lx-icon lx-icon--lagoon mb-10 !bg-white"><IconComponent aria-hidden="true" /></span>
+                    <h3 className="lx-h3 mb-3">{item.title}</h3>
+                    <p className="lx-muted mb-8">{item.description}</p>
                     <ul className="space-y-3">
                       {item.features.map((feature, idx) => (
-                        <li key={idx} className="flex items-center text-sm text-muted-foreground group-hover:text-foreground transition-colors duration-200">
-                          <CheckCircle2 className="w-4 h-4 text-green-500 mr-3 flex-shrink-0" />
+                        <li key={idx} className="flex items-center gap-3 text-[15px]">
+                          <CheckCircle2 className="h-4 w-4 flex-shrink-0 text-[var(--lagoon-ink)]" aria-hidden="true" />
                           {feature}
                         </li>
                       ))}
                     </ul>
-
-                    {/* Hover Effect */}
-                    <div className={`absolute inset-0 bg-gradient-to-r ${item.gradient} opacity-0 group-hover:opacity-5 rounded-3xl transition-opacity duration-500`} />
-                  </div>
+                  </article>
                 </ScrollReveal>
               );
             })}
           </div>
 
-          {/* Stats Section */}
-          <ScrollReveal animation="fade" delay={800}>
-            <div className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-3xl p-12 text-center text-white">
-              <h3 className="text-3xl font-bold mb-8">Trusted by Industry Leaders</h3>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-                <div className="group">
-                  <div className="text-4xl font-bold mb-2 group-hover:scale-110 transition-transform duration-300">300%</div>
-                  <div className="text-white/80 group-hover:text-white transition-colors duration-300">Average ROI</div>
-                </div>
-                <div className="group">
-                  <div className="text-4xl font-bold mb-2 group-hover:scale-110 transition-transform duration-300">50%</div>
-                  <div className="text-white/80 group-hover:text-white transition-colors duration-300">Time Saved</div>
-                </div>
-                <div className="group">
-                  <div className="text-4xl font-bold mb-2 group-hover:scale-110 transition-transform duration-300">99.9%</div>
-                  <div className="text-white/80 group-hover:text-white transition-colors duration-300">Reliability</div>
-                </div>
-                <div className="group">
-                  <div className="text-4xl font-bold mb-2 group-hover:scale-110 transition-transform duration-300">24/7</div>
-                  <div className="text-white/80 group-hover:text-white transition-colors duration-300">Support</div>
-                </div>
+          <ScrollReveal className="mt-5">
+            <div className="lx-tile lx-tile--paper !p-[clamp(28px,4.5vw,64px)]">
+              <h3 className="lx-h3 mb-12 text-center !text-[clamp(1.5rem,2.6vw,2rem)]">Trusted by Industry Leaders</h3>
+              <div className="grid grid-cols-2 gap-y-10 text-center lg:grid-cols-4">
+                {[
+                  ["300%", "Average ROI"],
+                  ["50%", "Time Saved"],
+                  ["99.9%", "Reliability"],
+                  ["24/7", "Support"],
+                ].map(([value, label]) => (
+                  <div key={label}>
+                    <div className="lx-stat mb-2">{value}</div>
+                    <div className="lx-muted font-medium">{label}</div>
+                  </div>
+                ))}
               </div>
             </div>
           </ScrollReveal>
         </div>
       </section>
 
-      {/* Enhanced Methodology Section */}
-      <section className="py-32 bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 relative overflow-hidden">
-        {/* Background Effects */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(59,130,246,0.1),transparent_70%)]"></div>
-        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500"></div>
-
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <ScrollReveal animation="slide-up" delay={200}>
-            <div className="text-center mb-20">
-              <div className="inline-flex items-center px-6 py-3 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white mb-8">
-                <Rocket className="w-5 h-5 mr-2 text-blue-400" />
-                <span className="font-medium">Our Process</span>
-              </div>
-              <h2 className="text-5xl sm:text-6xl font-bold text-white mb-8">
-                Agile <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">Excellence</span>
+      {/* ── Agile process (sticky story) ── */}
+      <section className="lx-section lx-dark lx-grain overflow-hidden">
+        <div className="lx-wrap lx-story" data-progress>
+          <div className="lx-story__aside">
+            <ScrollReveal>
+              <span className="lx-eyebrow inline-flex items-center gap-2">
+                <Rocket className="h-4 w-4" aria-hidden="true" />
+                <span>Our Process</span>
+              </span>
+              <h2 className="lx-h2 lx-titanium mb-6">
+                Agile <span>Excellence</span>
               </h2>
-              <p className="text-xl text-white/80 leading-relaxed max-w-4xl mx-auto">
+              <p className="lx-lede mb-10 max-w-[42ch]">
                 We leverage cutting-edge Agile methodologies with AI-enhanced workflows, ensuring
                 rapid delivery, exceptional quality, and seamless adaptation to your evolving needs.
               </p>
-            </div>
-          </ScrollReveal>
+              <div className="lx-progress max-w-[280px] !bg-white/10" aria-hidden="true" />
+            </ScrollReveal>
+          </div>
 
-          {/* Enhanced Process Steps */}
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 mb-20">
+          <ol className="lx-story__track">
+            <span className="lx-story__line" aria-hidden="true" />
             {[
-              {
-                step: "01",
-                title: "Discovery & Strategy",
-                desc: "Deep-dive analysis, market research, and strategic planning",
-                icon: Globe,
-                color: "from-blue-400 to-cyan-400"
-              },
-              {
-                step: "02",
-                title: "Design & Architecture",
-                desc: "User-centric design with scalable system architecture",
-                icon: Zap,
-                color: "from-purple-400 to-pink-400"
-              },
-              {
-                step: "03",
-                title: "Development & Testing",
-                desc: "Agile sprints with continuous integration and testing",
-                icon: Shield,
-                color: "from-green-400 to-teal-400"
-              },
-              {
-                step: "04",
-                title: "Deploy & Scale",
-                desc: "Seamless deployment with ongoing optimization",
-                icon: TrendingUp,
-                color: "from-orange-400 to-red-400"
-              }
+              { step: "01", title: "Discovery & Strategy", desc: "Deep-dive analysis, market research, and strategic planning", icon: Globe },
+              { step: "02", title: "Design & Architecture", desc: "User-centric design with scalable system architecture", icon: Zap },
+              { step: "03", title: "Development & Testing", desc: "Agile sprints with continuous integration and testing", icon: Shield },
+              { step: "04", title: "Deploy & Scale", desc: "Seamless deployment with ongoing optimization", icon: TrendingUp }
             ].map((item, index) => {
               const IconComponent = item.icon;
               return (
-                <ScrollReveal key={index} animation="slide-up" delay={index * 150 + 400}>
-                  <div className="group relative text-center">
-                    {/* Connection Line */}
-                    {index < 3 && (
-                      <div className="hidden lg:block absolute top-20 left-full w-full h-0.5 bg-gradient-to-r from-white/30 to-transparent z-0" />
-                    )}
-
-                    {/* Step Card */}
-                    <div className="relative bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-8 hover:bg-white/15 transition-all duration-500 group-hover:scale-105">
-                      {/* Step Number */}
-                      <div className={`w-20 h-20 bg-gradient-to-r ${item.color} rounded-2xl flex items-center justify-center text-white font-bold text-xl mx-auto mb-6 shadow-xl group-hover:rotate-12 transition-transform duration-300`}>
-                        {item.step}
-                      </div>
-
-                      {/* Icon */}
-                      <div className="mb-6">
-                        <IconComponent className="w-12 h-12 text-white/80 mx-auto group-hover:text-white transition-colors duration-300" />
-                      </div>
-
-                      <h4 className="text-xl font-bold text-white mb-4 group-hover:text-blue-300 transition-colors duration-300">
-                        {item.title}
-                      </h4>
-                      <p className="text-white/70 leading-relaxed group-hover:text-white/90 transition-colors duration-300">
-                        {item.desc}
-                      </p>
-
-                      {/* Hover Glow Effect */}
-                      <div className={`absolute inset-0 bg-gradient-to-r ${item.color} opacity-0 group-hover:opacity-20 rounded-2xl blur-xl transition-opacity duration-500 -z-10`} />
-                    </div>
+                <ScrollReveal as="li" key={index} className="lx-story__step">
+                  <span className="lx-story__dot" aria-hidden="true">{item.step}</span>
+                  <div className="lx-tile lx-tile--dark lx-spot">
+                    <IconComponent className="mb-6 h-7 w-7 text-[var(--lagoon)]" aria-hidden="true" />
+                    <h3 className="lx-h3 mb-2">{item.title}</h3>
+                    <p className="lx-muted">{item.desc}</p>
                   </div>
                 </ScrollReveal>
               );
             })}
-          </div>
+          </ol>
+        </div>
 
-          {/* Key Benefits */}
-          <ScrollReveal animation="fade" delay={800}>
-            <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-12 text-center">
-              <h3 className="text-3xl font-bold text-white mb-8">Why Choose Our Agile Approach?</h3>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div className="group">
-                  <div className="w-16 h-16 bg-gradient-to-r from-blue-400 to-purple-400 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
-                    <Zap className="w-8 h-8 text-white" />
-                  </div>
-                  <h4 className="text-xl font-semibold text-white mb-2">Faster Delivery</h4>
-                  <p className="text-white/70">50% faster time-to-market with our streamlined processes</p>
+        <div className="lx-wrap mt-24">
+          <ScrollReveal>
+            <h3 className="lx-h3 mb-12 text-center !text-[clamp(1.5rem,2.6vw,2rem)]">Why Choose Our Agile Approach?</h3>
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+              {[
+                { icon: Zap, title: "Faster Delivery", text: "50% faster time-to-market with our streamlined processes" },
+                { icon: Shield, title: "Higher Quality", text: "99.9% bug-free delivery through rigorous testing" },
+                { icon: TrendingUp, title: "Better ROI", text: "Average 300% ROI within the first year" },
+              ].map((b) => (
+                <div key={b.title} className="lx-tile lx-tile--glass text-center">
+                  <b.icon className="mx-auto mb-5 h-6 w-6 text-[var(--lagoon)]" aria-hidden="true" />
+                  <h4 className="mb-2 text-[19px] font-semibold tracking-[-0.02em]">{b.title}</h4>
+                  <p className="lx-muted text-[15px]">{b.text}</p>
                 </div>
-                <div className="group">
-                  <div className="w-16 h-16 bg-gradient-to-r from-green-400 to-teal-400 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
-                    <Shield className="w-8 h-8 text-white" />
-                  </div>
-                  <h4 className="text-xl font-semibold text-white mb-2">Higher Quality</h4>
-                  <p className="text-white/70">99.9% bug-free delivery through rigorous testing</p>
-                </div>
-                <div className="group">
-                  <div className="w-16 h-16 bg-gradient-to-r from-orange-400 to-red-400 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
-                    <TrendingUp className="w-8 h-8 text-white" />
-                  </div>
-                  <h4 className="text-xl font-semibold text-white mb-2">Better ROI</h4>
-                  <p className="text-white/70">Average 300% ROI within the first year</p>
-                </div>
-              </div>
+              ))}
             </div>
           </ScrollReveal>
         </div>
       </section>
 
-      {/* Tech Stack with Animation */}
-      <ScrollReveal animation="fade">
-        <TechStack />
-      </ScrollReveal>
+      <TechStack />
 
-      {/* Enhanced CTA Section */}
-      <section className="py-32 bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900 relative overflow-hidden">
-        {/* Animated Background */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(139,92,246,0.3),transparent_70%)] animate-pulse"></div>
-        <div className="absolute top-0 left-0 w-full h-full">
-          {Array.from({ length: 15 }).map((_, i) => (
-            <div
-              key={i}
-              className="absolute w-2 h-2 bg-white/10 rounded-full animate-float"
-              style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-                animationDelay: `${Math.random() * 5}s`,
-                animationDuration: `${4 + Math.random() * 4}s`
-              }}
-            />
-          ))}
-        </div>
-
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          <ScrollReveal animation="scale" delay={200}>
-            <div className="max-w-4xl mx-auto">
-              <div className="inline-flex items-center px-6 py-3 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white mb-8">
-                <Rocket className="w-5 h-5 mr-2 text-pink-400" />
-                <span className="font-medium">Ready to Launch?</span>
-              </div>
-
-              <h2 className="text-6xl sm:text-7xl font-bold text-white mb-8 leading-tight">
-                Transform Your
-                <span className="block bg-gradient-to-r from-pink-400 via-purple-400 to-blue-400 bg-clip-text text-transparent">
-                  Business Today
-                </span>
-              </h2>
-
-              <p className="text-xl sm:text-2xl text-white/80 mb-12 max-w-3xl mx-auto leading-relaxed">
-                Join 50+ successful businesses that have revolutionized their operations
-                with our cutting-edge solutions. Your transformation starts here.
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-16 animate-fade-up" style={{ animationDelay: '0.2s' }}>
-                <Button
-                  size="lg"
-                  onClick={triggerCalendlyPopup}
-                  className="relative bg-white text-primary hover:bg-white/90 shadow-glow hover:scale-110 transition-all duration-300 group px-10 py-5 text-lg font-bold overflow-hidden"
-                >
-                  <span className="relative z-10">Schedule Free Consultation</span>
-                  <ArrowRight className="ml-3 w-6 h-6 group-hover:translate-x-2 transition-transform duration-300" />
-                  <div className="absolute inset-0 bg-gradient-to-r from-primary/10 to-secondary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                </Button>
-
-                <NextLink href="/Services">
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    className="border-2 border-white/30 bg-white/10 text-white hover:bg-white/20 backdrop-blur-sm hover:scale-110 transition-all duration-300 px-10 py-5 text-lg font-semibold group"
-                  >
-                    <Sparkles className="mr-3 w-6 h-6 group-hover:rotate-12 transition-transform duration-300" />
-                    View Our Portfolio
-                  </Button>
-                </NextLink>
-              </div>
-
-              {/* Trust Indicators
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
-                <div className="text-center group">
-                  <div className="text-4xl font-bold text-white mb-2 group-hover:scale-110 transition-transform duration-300">50+</div>
-                  <div className="text-white/70 group-hover:text-white transition-colors duration-300">Projects Delivered</div>
-                </div>
-                <div className="text-center group">
-                  <div className="text-4xl font-bold text-white mb-2 group-hover:scale-110 transition-transform duration-300">99.9%</div>
-                  <div className="text-white/70 group-hover:text-white transition-colors duration-300">Client Satisfaction</div>
-                </div>
-                <div className="text-center group">
-                  <div className="text-4xl font-bold text-white mb-2 group-hover:scale-110 transition-transform duration-300">24/7</div>
-                  <div className="text-white/70 group-hover:text-white transition-colors duration-300">Expert Support</div>
-                </div>
-                <div className="text-center group">
-                  <div className="text-4xl font-bold text-white mb-2 group-hover:scale-110 transition-transform duration-300">5★</div>
-                  <div className="text-white/70 group-hover:text-white transition-colors duration-300">Average Rating</div>
-                </div>
-              </div>
-               */}
-            </div>
+      {/* ── Finale ── */}
+      <section className="lx-section lx-dark lx-grain overflow-hidden">
+        <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[min(1000px,140vw)] -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ background: "radial-gradient(closest-side, rgba(27,191,174,.2), rgba(37,99,235,.12) 50%, transparent 72%)" }} />
+        <div className="lx-wrap relative text-center">
+          <ScrollReveal>
+            <span className="lx-pill mb-8 !pr-4">
+              <Rocket className="h-4 w-4 text-[var(--lagoon)]" aria-hidden="true" />
+              <span>Ready to Launch?</span>
+            </span>
+            <h2 className="lx-display lx-titanium mx-auto mb-8 !text-[clamp(2.5rem,6.5vw,5.25rem)]">
+              Transform Your
+              <span>
+                {" "}Business Today
+              </span>
+            </h2>
+            <p className="lx-lede mx-auto mb-12 max-w-[52ch]">
+              Join 50+ successful businesses that have revolutionized their operations
+              with our cutting-edge solutions. Your transformation starts here.
+            </p>
+          </ScrollReveal>
+          <ScrollReveal delay={120} className="lx-actions">
+            <button type="button" onClick={triggerCalendlyPopup} className="lx-btn lx-btn--light">
+              <span>Schedule Free Consultation</span>
+              <ArrowRight aria-hidden="true" />
+            </button>
+            <NextLink href="/Services" className="lx-btn lx-btn--ghost">
+              <Sparkles aria-hidden="true" />
+              View Our Portfolio
+            </NextLink>
           </ScrollReveal>
         </div>
       </section>

@@ -1,11 +1,8 @@
-"use client";
-
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/router";
-import { Button } from "@/components/ui/button";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
@@ -16,18 +13,17 @@ const navLinks = [
   { name: "Contact", path: "/Contact" },
 ];
 
+/** Translucent launch bar. Every page opens on a black stage, so the bar is dark glass throughout. */
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isHovering, setIsHovering] = useState<string | null>(null);
   const router = useRouter();
-  const currentPath = router.asPath;
+  const currentPath = router.asPath.split(/[?#]/)[0];
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setIsScrolled(window.scrollY > 10);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -35,154 +31,113 @@ const Navbar = () => {
     setIsMobileMenuOpen(false);
   }, [currentPath]);
 
+  // Lock page scroll while the full-screen menu is open; Escape closes it.
+  useEffect(() => {
+    document.body.style.overflow = isMobileMenuOpen ? "hidden" : "";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsMobileMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [isMobileMenuOpen]);
+
   return (
     <nav
       aria-label="Main navigation"
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
-        isScrolled
-          ? "bg-background/95 backdrop-blur-xl shadow-2xl border-b border-border/60 py-2"
-          : "bg-background/80 backdrop-blur-md shadow-sm py-4"
+        "fixed inset-x-0 top-0 z-50 text-[#f5f5f7] transition-[background-color,border-color,backdrop-filter] duration-500",
+        isScrolled || isMobileMenuOpen
+          ? "bg-black/75 backdrop-blur-2xl backdrop-saturate-150 border-b border-white/10"
+          : "bg-black/20 backdrop-blur-md border-b border-transparent"
       )}
     >
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Enhanced Logo */}
-          <Link
-            href="/"
-            className="flex items-center gap-3 group relative"
-            onMouseEnter={() => setIsHovering("logo")}
-            onMouseLeave={() => setIsHovering(null)}
-          >
-            <div className={cn(
-              "relative w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 via-purple-600 to-indigo-600 flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:rotate-3 shadow-lg overflow-hidden",
-              isHovering === "logo" && "shadow-2xl shadow-purple-500/40 scale-110"
-            )}>
-              {/* Animated gradient overlay */}
-              <div className="absolute inset-0 bg-gradient-to-tr from-white/20 via-transparent to-transparent opacity-60" />
-              {/* Glow effect */}
-              <div className={cn(
-                "absolute inset-0 rounded-2xl transition-opacity duration-500",
-                isHovering === "logo" ? "opacity-100" : "opacity-0"
-              )} style={{ boxShadow: "inset 0 0 20px rgba(255,255,255,0.3)" }} />
-              <Image
-                src="/logo.png"
-                alt="Chang Groups Logo"
-                width={56}
-                height={56}
-                priority
-                className={cn(
-                  "w-full h-full object-contain relative z-10 transition-all duration-300 drop-shadow-lg rounded-full",
-                  isHovering === "logo" && "scale-110 brightness-110"
-                )}
-              />
-            </div>
-            <div className="flex flex-col">
-              <span className="text-xl font-bold bg-gradient-to-r from-foreground to-foreground/80 bg-clip-text text-transparent">
-                Chang Groups
-              </span>
-              <span className="text-xs text-muted-foreground font-medium tracking-wider">
-                INNOVATION & EXCELLENCE
-              </span>
-            </div>
+      <div className="lx-wrap">
+        <div className="flex h-[64px] items-center justify-between gap-6">
+          <Link href="/" className="group flex items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-[var(--lagoon)]">
+            <span className="relative block h-10 w-10 overflow-hidden rounded-full ring-1 ring-white/15 transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:rotate-[20deg]">
+              <Image src="/logo.png" alt="Chang IT Solutions Logo" width={40} height={40} priority className="h-full w-full object-cover" />
+            </span>
+            <span className="flex flex-col leading-none">
+              <span className="font-display text-[17px] font-semibold tracking-[-0.02em]">Chang IT Solutions</span>
+              <span className="mt-1 text-[10px] font-medium tracking-[0.12em] text-white/55">INNOVATION & EXCELLENCE</span>
+            </span>
           </Link>
 
-          {/* Enhanced Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-1">
-            {navLinks.map((link) => (
-              <div key={link.path} className="relative">
+          <div className="hidden items-center gap-1 md:flex">
+            {navLinks.map((link) => {
+              const active = currentPath === link.path;
+              return (
                 <Link
+                  key={link.path}
                   href={link.path}
+                  aria-current={active ? "page" : undefined}
                   className={cn(
-                    "px-4 py-2 text-sm font-semibold transition-all duration-300 rounded-lg relative group",
-                    currentPath === link.path
-                      ? "text-primary bg-primary/10"
-                      : "text-foreground/90 hover:text-primary hover:bg-accent/50"
+                    "relative rounded-full px-4 py-2 text-[14px] font-medium tracking-[-0.01em] transition-colors duration-300",
+                    active ? "text-white" : "text-white/65 hover:text-white"
                   )}
-                  onMouseEnter={() => setIsHovering(link.path)}
-                  onMouseLeave={() => setIsHovering(null)}
                 >
                   {link.name}
                   <span
+                    aria-hidden="true"
                     className={cn(
-                      "absolute bottom-0 left-1/2 w-0 h-0.5 bg-primary transition-all duration-300 -translate-x-1/2",
-                      currentPath === link.path
-                        ? "w-4/5"
-                        : "group-hover:w-4/5"
+                      "absolute inset-x-4 -bottom-[1px] h-px origin-left bg-[var(--lagoon)] transition-transform duration-500",
+                      active ? "scale-x-100" : "scale-x-0"
                     )}
                   />
                 </Link>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
-          {/* Enhanced CTA Button */}
-          <div className="hidden md:flex items-center gap-4">
-
-            <Link href="/Contact">
-              <Button
-                className={cn(
-                  "bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105",
-                  isScrolled && "shadow-md"
-                )}
-              >
-                Get Started
-                <ChevronDown className="w-4 h-4 ml-1 transform group-hover:rotate-180 transition-transform" />
-              </Button>
+          <div className="hidden md:block">
+            <Link href="/Contact" className="lx-btn lx-btn--light !min-h-[38px] !px-5 !text-[14px]">
+              Get Started
+              <ArrowRight aria-hidden="true" />
             </Link>
           </div>
 
-          {/* Enhanced Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className={cn(
-              "md:hidden p-3 rounded-xl transition-all duration-300",
-              isMobileMenuOpen
-                ? "bg-accent text-foreground"
-                : "bg-transparent hover:bg-accent/50 text-foreground"
-            )}
+            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-menu"
+            className="-mr-2 grid h-11 w-11 place-items-center rounded-full text-white transition-colors hover:bg-white/10 md:hidden"
           >
-            {isMobileMenuOpen ? (
-              <X className="w-6 h-6" />
-            ) : (
-              <Menu className="w-6 h-6" />
-            )}
+            {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
       </div>
 
-      {/* Enhanced Mobile Menu */}
+      {/* Full-screen sheet on phones */}
       <div
+        id="mobile-menu"
         className={cn(
-          "md:hidden bg-background/95 backdrop-blur-xl border-t border-border/60 transition-all duration-500 overflow-hidden",
-          isMobileMenuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+          "fixed inset-x-0 bottom-0 top-[64px] bg-black/95 backdrop-blur-2xl transition-[opacity,visibility] duration-500 md:hidden",
+          isMobileMenuOpen ? "visible opacity-100" : "invisible opacity-0"
         )}
       >
-        <div className="container mx-auto px-4 py-6 space-y-2">
-          {navLinks.map((link, index) => (
-            <Link
-              key={link.path}
-              href={link.path}
-              className={cn(
-                "flex items-center px-4 py-3 text-base font-medium rounded-xl transition-all duration-300 transform",
-                currentPath === link.path
-                  ? "text-primary bg-primary/10 border-l-4 border-primary shadow-sm"
-                  : "text-foreground/90 hover:text-primary hover:bg-accent/50 hover:translate-x-2",
-                isMobileMenuOpen ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4"
-              )}
-              style={{
-                transitionDelay: isMobileMenuOpen ? `${index * 100}ms` : "0ms"
-              }}
-            >
-              {link.name}
-            </Link>
-          ))}
-          <div className="pt-4 px-4 space-y-3">
-
-            <Link href="/contact" className="block">
-              <Button className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 font-semibold">
-                Get Started
-              </Button>
+        <div className="lx-wrap flex h-full flex-col pb-10 pt-6">
+          <div className="flex flex-col">
+            {navLinks.map((link, index) => (
+              <Link
+                key={link.path}
+                href={link.path}
+                tabIndex={isMobileMenuOpen ? 0 : -1}
+                className={cn(
+                  "font-display border-b border-white/10 py-4 text-[34px] font-semibold tracking-[-0.035em] transition-[opacity,transform] duration-700 ease-[cubic-bezier(.16,1,.3,1)]",
+                  currentPath === link.path ? "text-white" : "text-white/70",
+                  isMobileMenuOpen ? "translate-y-0 opacity-100" : "-translate-y-3 opacity-0"
+                )}
+                style={{ transitionDelay: isMobileMenuOpen ? `${80 + index * 50}ms` : "0ms" }}
+              >
+                {link.name}
+              </Link>
+            ))}
+          </div>
+          <div className="mt-auto">
+            <Link href="/Contact" tabIndex={isMobileMenuOpen ? 0 : -1} className="lx-btn lx-btn--light lx-btn--block">
+              Get Started
             </Link>
           </div>
         </div>

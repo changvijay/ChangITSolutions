@@ -1,7 +1,7 @@
-import Head from "next/head";
+import HeroSplit, { heroTitleStyle } from "@/components/launch/HeroSplit";
+import Seo from "@/components/Seo";
 import NextLink from "next/link";
 
-const SITE_URL = "https://changtechs.com";
 const LAST_UPDATED = "October 27, 2026";
 const CONTACT_EMAIL = "info@changtechs.com";
 const CONTACT_PHONE = "+91 7010747878";
@@ -24,7 +24,7 @@ const sections = [
     title: "2. Our Services",
     body: (
       <>
-        <p>Chang Groups IT Solutions provides:</p>
+        <p>Chang IT Solutions provides:</p>
         <ul>
           <li>
             <strong>Custom software development:</strong> CRM, ERP, web and mobile applications, AI
@@ -270,35 +270,30 @@ const sections = [
 ];
 
 const TermsOfService = () => {
-  const title = "Terms of Service | Chang Groups IT Solutions";
+  const title = "Terms of Service | Chang IT Solutions";
   const description =
-    "The terms that apply when you use the Chang Groups IT Solutions website, hire us for custom software, or use our SaaS products including our Facebook automation tool.";
+    "The terms that apply when you use the Chang IT Solutions website, hire us for custom software, or use our SaaS products including our Facebook automation tool.";
 
   return (
-    <div className="min-h-screen bg-background">
-      <Head>
-        <title>{title}</title>
-        <meta name="description" content={description} />
-        <link rel="canonical" href={`${SITE_URL}/terms-of-service`} />
-        <meta property="og:url" content={`${SITE_URL}/terms-of-service`} />
-        <meta property="og:title" content={title} />
-        <meta property="og:description" content={description} />
-        <meta name="twitter:title" content={title} />
-        <meta name="twitter:description" content={description} />
-      </Head>
+    <div className="min-h-screen">
+      <Seo title={title} description={description} path="/terms-of-service" />
 
-      <section className="bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 pt-32 pb-16">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
-          <h1 className="text-4xl sm:text-5xl font-bold text-white mb-4">Terms of Service</h1>
-          <p className="text-white/80">Last updated: {LAST_UPDATED}</p>
-        </div>
-      </section>
+      <HeroSplit
+        short
+        title="legal — zsh"
+        lines={[{ cmd: "cat terms-of-service.md" }, ...sections.slice(0, 5).map((s) => ({ label: s.title }))]}
+      >
+        <h1 className="lx-focus mb-6">
+          <span className="lx-display pb-[0.06em] text-white" style={{ ["--i" as string]: 0, ...heroTitleStyle }}>Terms of Service</span>
+        </h1>
+        <p className="lx-rise text-[#a1a1a6]" style={{ ["--d" as string]: "300ms" }}>Last updated: {LAST_UPDATED}</p>
+      </HeroSplit>
 
-      <section className="py-16">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
-          <p className="text-lg text-muted-foreground leading-relaxed mb-10">
+      <section className="lx-section--tight lx-white">
+        <div className="lx-wrap lx-doc max-w-[calc(760px+var(--gutter)*2)]">
+          <p className="lx-lede mb-14 !text-[1.25rem]">
             These Terms of Service (&ldquo;Terms&rdquo;) govern your use of the website, software
-            development services and products of Chang Groups IT Solutions (&ldquo;we&rdquo;,
+            development services and products of Chang IT Solutions (&ldquo;we&rdquo;,
             &ldquo;us&rdquo;). Please read them together with our{" "}
             <NextLink href="/privacy-policy" className="text-primary underline hover:opacity-80">
               Privacy Policy
@@ -306,17 +301,17 @@ const TermsOfService = () => {
             .
           </p>
 
-          <div className="space-y-10">
+          <div>
             {sections.map((section) => (
               <article key={section.id} id={section.id} className="scroll-mt-24">
-                <h2 className="text-2xl font-semibold text-foreground mb-3">{section.title}</h2>
+                <h2 className="lx-h3 mb-4 !text-[1.75rem]">{section.title}</h2>
                 <div
-                  className="space-y-3 text-muted-foreground leading-relaxed
+                  className="space-y-4 text-[#424245]
                     [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2
                     [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:space-y-2
-                    [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-foreground [&_h3]:pt-2
-                    [&_a]:text-primary [&_a]:underline [&_a:hover]:opacity-80
-                    [&_strong]:text-foreground"
+                    [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-[var(--graphite)] [&_h3]:pt-2
+                    [&_a]:text-[var(--cobalt)] [&_a]:underline [&_a:hover]:opacity-80
+                    [&_strong]:text-[var(--graphite)]"
                 >
                   {section.body}
                 </div>

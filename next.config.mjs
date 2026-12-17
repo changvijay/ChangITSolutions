@@ -9,12 +9,14 @@ const nextConfig = {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
   },
+  async redirects() {
+    return [
+      { source: "/sitemap", destination: "/sitemap.xml", permanent: true },
+    ];
+  },
   async rewrites() {
     return [
-      {
-        source: "/sitemap",
-        destination: "/sitemap.xml",
-      },
+      { source: "/sitemap.xml", destination: "/api/sitemap" },
     ];
   },
   async headers() {
@@ -24,7 +26,7 @@ const nextConfig = {
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
-          { key: "X-Robots-Tag", value: "index, follow" },
+          { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           {
             key: "Permissions-Policy",

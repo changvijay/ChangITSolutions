@@ -1,9 +1,8 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import HeroSplit, { HeroActions, HeroLede, HeroPill, heroTitleStyle } from "@/components/launch/HeroSplit";
 import NextLink from "next/link";
-import Head from "next/head";
+import Seo from "@/components/Seo";
+import { BRAND, ORG_ID, SITE_URL, WEBSITE_ID } from "@/lib/site";
 import Script from "next/script";
 import { useCalendlyPopup } from "@/hooks/useCalendlyPopup";
 import { 
@@ -105,20 +104,25 @@ const CALENDLY_URL = "https://calendly.com/changvijay54";
 const Services = () => {
   const { handleCalendlyLoaded, triggerCalendlyPopup } = useCalendlyPopup(CALENDLY_URL);
 
+  const pageTitle = `IT Services: Custom Software, CRM & ERP | ${BRAND}`;
+  const pageDescription =
+    "Custom software development services from Chang IT Solutions, Bengaluru: CRM and ERP development, chatbots, IT consulting, UI/UX design and business intelligence.";
+
   const servicesPageSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "@id": "https://changtechs.com/Services#webpage",
-    url: "https://changtechs.com/Services",
-    name: "IT Services | Chang Groups — CRM, ERP, Web App & AI Development",
-    description:
-      "Explore Chang Groups' full range of custom software development services: CRM, ERP, chatbot development, IT consulting, UI/UX design, and business intelligence solutions.",
-    inLanguage: "en-US",
+    "@id": `${SITE_URL}/Services#webpage`,
+    url: `${SITE_URL}/Services`,
+    name: pageTitle,
+    description: pageDescription,
+    inLanguage: "en",
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": ORG_ID },
     breadcrumb: {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://changtechs.com" },
-        { "@type": "ListItem", position: 2, name: "Services", item: "https://changtechs.com/Services" },
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_URL}/Services` },
       ],
     },
   };
@@ -126,271 +130,198 @@ const Services = () => {
   const servicesItemListSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Custom Software Development Services",
-    description: "Comprehensive IT and custom software development services by Chang Groups.",
+    name: `Services by ${BRAND}`,
     itemListElement: services.map((service, index) => ({
       "@type": "ListItem",
       position: index + 1,
       item: {
         "@type": "Service",
         name: service.title,
+        serviceType: service.title,
         description: service.description,
-        provider: {
-          "@type": "Organization",
-          name: "Chang Groups IT Solutions",
-          url: "https://changtechs.com",
-        },
+        provider: { "@id": ORG_ID },
+        areaServed: [{ "@type": "City", name: "Bengaluru" }, { "@type": "Country", name: "India" }],
       },
     })),
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <Head>
-        <title>IT Services | Chang Groups — CRM, ERP, Web App & AI Development</title>
-        <meta
-          name="description"
-          content="Explore Chang Groups' custom software services: CRM development, ERP systems, chatbot development, IT consulting, UI/UX design & business intelligence. Free consultation."
-        />
-        <link rel="canonical" href="https://changtechs.com/Services" />
-        <meta property="og:url" content="https://changtechs.com/Services" />
-        <meta property="og:title" content="IT Services | Chang Groups — CRM, ERP, Web App & AI Development" />
-        <meta
-          property="og:description"
-          content="Custom software development services: CRM, ERP, chatbots, IT consulting, UI/UX design & analytics. Transform your business. Free consultation."
-        />
-        <meta name="twitter:title" content="IT Services | Chang Groups — CRM, ERP, Web App & AI Development" />
-        <meta
-          name="twitter:description"
-          content="Custom software services: CRM, ERP, chatbots, IT consulting, UI/UX & analytics. Free consultation."
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesPageSchema) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesItemListSchema) }}
-        />
-      </Head>
+    <div className="min-h-screen">
+      <Seo
+        title={pageTitle}
+        description={pageDescription}
+        path="/Services"
+        schema={[servicesPageSchema, servicesItemListSchema]}
+      />
       <Script
         src="https://assets.calendly.com/assets/external/widget.js"
         strategy="afterInteractive"
         onLoad={handleCalendlyLoaded}
       />
-      {/* Enhanced Header */}
-      <section className="relative py-28 bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900 overflow-hidden">
-        <div className="absolute inset-0 bg-black/40"></div>
-        <div className="absolute top-0 left-0 w-full h-full">
-          <div className="absolute top-20 left-10 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob"></div>
-          <div className="absolute top-40 right-10 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-2000"></div>
-          <div className="absolute bottom-20 left-1/2 w-72 h-72 bg-indigo-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-4000"></div>
-        </div>
-        
-        <div className="container relative mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div>
-            <Badge variant="secondary" className="mb-6 px-4 py-2 text-sm font-semibold">
-              <Zap className="w-4 h-4 mr-2" />
-              Trusted by 500+ Companies Worldwide
-            </Badge>
-          </div>
-          
-          <h1 className="text-6xl sm:text-7xl lg:text-8xl font-bold text-white mb-6">
-            Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">Services</span>
-          </h1>
-          
-          <p className="text-xl text-white/90 max-w-4xl mx-auto mb-8">
-            Comprehensive IT solutions designed to transform your business and drive growth. 
-            From concept to deployment, we deliver cutting-edge technology solutions that deliver measurable results.
-          </p>
+      {/* ── Hero: three rings, one per discipline ── */}
+      <HeroSplit
+        title="services — zsh"
+        lines={[{ cmd: "ls ./services" }, ...services.map((s) => ({ label: s.title, value: s.timeline }))]}
+      >
+        <HeroPill>
+          <Zap className="h-4 w-4 text-[var(--lagoon)]" aria-hidden="true" />
+          Trusted by 500+ Companies Worldwide
+        </HeroPill>
+        <h1 className="lx-focus mb-7">
+          <span className="lx-display pb-[0.06em] text-white" style={{ ["--i" as string]: 0, ...heroTitleStyle }}>
+            Our <span className="hx-accent">Services</span>
+          </span>
+        </h1>
+        <HeroLede>
+          Comprehensive IT solutions designed to transform your business and drive growth.
+          From concept to deployment, we deliver cutting-edge technology solutions that deliver measurable results.
+        </HeroLede>
+        <HeroActions>
+          <NextLink href="/Contact" className="lx-btn lx-btn--light">
+            Start Your Project
+            <ArrowRight aria-hidden="true" />
+          </NextLink>
+        </HeroActions>
+      </HeroSplit>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <NextLink href="/Contact">
-              <Button size="lg" className="bg-white text-blue-900 hover:bg-blue-50 px-8 py-3 text-lg font-semibold">
-                Start Your Project
-                <ArrowRight className="ml-2 w-5 h-5" />
-              </Button>
-            </NextLink>
-          </div>
-        </div>
-      </section>
-
-      {/* Stats Section */}
-      <section className="py-20 bg-muted/50">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-            {stats.map((stat, index) => (
-              <ScrollReveal key={index} animation="scale" delay={index * 100}>
-                <div className="text-center">
-                  <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-primary flex items-center justify-center">
-                    <stat.icon className="w-8 h-8 text-white" />
-                  </div>
-                  <div className="text-3xl font-bold text-foreground mb-2">{stat.value}</div>
-                  <div className="text-muted-foreground font-medium">{stat.label}</div>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
+      {/* ── Stats strip ── */}
+      <section className="lx-section--tight lx-dark border-t border-white/10">
+        <div className="lx-wrap grid grid-cols-2 gap-y-12 lg:grid-cols-4">
+          {stats.map((stat, index) => (
+            <ScrollReveal key={index} animation="scale" delay={index * 90} className="text-center lg:border-l lg:border-white/10 lg:first:border-l-0">
+              <stat.icon className="mx-auto mb-5 h-6 w-6 text-[var(--lagoon)]" aria-hidden="true" />
+              <div className="lx-stat lx-titanium mb-2">{stat.value}</div>
+              <div className="lx-muted text-[15px] font-medium">{stat.label}</div>
+            </ScrollReveal>
+          ))}
         </div>
       </section>
 
-      {/* Our Process */}
-      <section className="py-24 bg-background">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal animation="slide-up" delay={200}>
-            <div className="text-center mb-16">
-              <Badge variant="outline" className="mb-4 px-4 py-1 text-sm font-semibold">
-                Our Methodology
-              </Badge>
-              <h2 className="text-4xl font-bold text-foreground mb-4">
-                How We Deliver Excellence
-              </h2>
-              <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                A proven process that ensures your project&apos;s success from start to finish
-              </p>
-            </div>
+      {/* ── Process: one line that draws itself across four steps ── */}
+      <section className="lx-section lx-paper">
+        <div className="lx-wrap">
+          <ScrollReveal className="lx-intro">
+            <span className="lx-eyebrow">Our Methodology</span>
+            <h2 className="lx-h2 mb-6">How We Deliver Excellence</h2>
+            <p className="lx-lede mx-auto max-w-[46ch]">
+              A proven process that ensures your project&apos;s success from start to finish
+            </p>
           </ScrollReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {processSteps.map((step, index) => (
-              <ScrollReveal key={index} animation="slide-up" delay={index * 150 + 400}>
-                <div className="text-center">
-                  <div className="relative mb-6">
-                    <div className="w-20 h-20 mx-auto rounded-full bg-gradient-primary flex items-center justify-center text-white text-2xl font-bold">
-                      {step.step}
-                    </div>
-                    {index < processSteps.length - 1 && (
-                      <div className="hidden lg:block absolute top-10 left-1/2 w-full h-0.5 bg-border -z-10"></div>
-                    )}
+          <div data-progress className="relative">
+            <div className="lx-progress absolute left-0 right-0 top-[26px] hidden lg:block" aria-hidden="true" />
+            <ol className="lx-seq relative">
+              {processSteps.map((step, index) => (
+                <ScrollReveal as="li" key={index} delay={index * 140}>
+                  <span className="mb-8 grid h-[52px] w-[52px] place-items-center rounded-full bg-[var(--graphite)] font-display text-[15px] font-bold text-white ring-8 ring-[var(--paper)]">
+                    {step.step}
+                  </span>
+                  <div className="lx-tile lx-tile--lift lx-spot h-full">
+                    <step.icon className="mb-6 h-8 w-8 text-[var(--lagoon-ink)]" aria-hidden="true" />
+                    <h3 className="lx-h3 mb-3">{step.title}</h3>
+                    <p className="lx-muted">{step.description}</p>
                   </div>
-                  <step.icon className="w-12 h-12 mx-auto mb-4 text-primary" />
-                  <h3 className="text-xl font-semibold mb-3 text-foreground">{step.title}</h3>
-                  <p className="text-muted-foreground leading-relaxed">{step.description}</p>
-                </div>
-              </ScrollReveal>
-            ))}
+                </ScrollReveal>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
 
-      {/* Enhanced Services Grid */}
-      <section className="py-24 bg-gradient-subtle">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal animation="slide-up" delay={200}>
-            <div className="text-center mb-16">
-              <Badge variant="outline" className="mb-4 px-4 py-1 text-sm font-semibold">
-                What We Offer
-              </Badge>
-              <h2 className="text-4xl font-bold text-foreground mb-4">
-                Comprehensive IT Solutions
-              </h2>
-              <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                End-to-end technology services tailored to your business needs
-              </p>
-            </div>
+      {/* ── Services: each one gets its own chapter ── */}
+      <section className="lx-section lx-white">
+        <div className="lx-wrap">
+          <ScrollReveal className="lx-intro">
+            <span className="lx-eyebrow">What We Offer</span>
+            <h2 className="lx-h2 mb-6">Comprehensive IT Solutions</h2>
+            <p className="lx-lede mx-auto max-w-[46ch]">
+              End-to-end technology services tailored to your business needs
+            </p>
           </ScrollReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.map((service, index) => (
-              <ScrollReveal key={index} animation="slide-up" delay={index * 100 + 400}>
-                <Card className="group hover:shadow-2xl transition-all duration-500 border-border hover:border-primary/30 hover:-translate-y-4 bg-card/50 backdrop-blur-sm">
-                  <CardContent className="p-8">
-                    {/* Header */}
-                    <div className="flex items-start justify-between mb-6">
-                      <div className="w-14 h-14 rounded-xl bg-gradient-primary flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg">
-                        <service.icon className="w-7 h-7 text-white" />
+          <div className="grid gap-5">
+            {services.map((service, index) => {
+              const dark = index % 2 === 0;
+              return (
+                <ScrollReveal key={index} animation="scale">
+                  <article className={`lx-tile lx-spot grid gap-10 !p-[clamp(28px,4.5vw,64px)] lg:grid-cols-12 ${dark ? "lx-tile--dark" : "lx-tile--paper"}`}>
+                    <div className="lg:col-span-6">
+                      <div className="mb-10 flex items-center justify-between">
+                        <span className="lx-icon lx-icon--lagoon !h-16 !w-16 !rounded-[20px]">
+                          <service.icon className="!h-7 !w-7" aria-hidden="true" />
+                        </span>
+                        <span className="lx-chip">
+                          <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                          {service.timeline}
+                        </span>
                       </div>
-                      <Badge variant="secondary" className="text-xs">
-                        <Clock className="w-3 h-3 mr-1" />
-                        {service.timeline}
-                      </Badge>
-                    </div>
-
-                    {/* Content */}
-                    <h3 className="text-xl font-semibold mb-3 text-foreground group-hover:text-primary transition-colors">
-                      {service.title}
-                    </h3>
-                    <p className="text-muted-foreground leading-relaxed mb-6">
-                      {service.description}
-                    </p>
-
-                    {/* Features */}
-                    <div className="space-y-3 mb-6">
-                      <h4 className="font-semibold text-sm text-foreground">Key Features:</h4>
-                      {service.features.map((feature, idx) => (
-                        <div key={idx} className="flex items-center gap-3 text-sm">
-                          <CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0" />
-                          <span className="text-muted-foreground">{feature}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Technologies */}
-                    <div className="mb-6">
-                      <h4 className="font-semibold text-sm text-foreground mb-3">Technologies:</h4>
-                      <div className="flex flex-wrap gap-2">
-                        {service.technologies.map((tech, idx) => (
-                          <Badge key={idx} variant="outline" className="text-xs">
-                            {tech}
-                          </Badge>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Benefits */}
-                    <div className="mb-6">
-                      <h4 className="font-semibold text-sm text-foreground mb-3">Expected Benefits:</h4>
-                      <div className="space-y-2">
-                        {service.benefits.map((benefit, idx) => (
-                          <div key={idx} className="flex items-center gap-2 text-sm text-muted-foreground">
-                            <div className="w-1.5 h-1.5 rounded-full bg-primary" />
-                            {benefit}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Case Study */}
-                    <div className="pt-4 border-t border-border">
-                      <p className="text-sm text-muted-foreground italic">
-                        <Shield className="w-3 h-3 inline mr-1" />
-                        {service.caseStudy}
+                      <h3 className="lx-h2 mb-5 !text-[clamp(2rem,4vw,3.25rem)]">{service.title}</h3>
+                      <p className="lx-lede mb-10 max-w-[44ch] !text-[1.125rem]">{service.description}</p>
+                      <p className={`flex items-start gap-3 border-t pt-6 text-[15px] ${dark ? "border-white/10" : "border-black/10"}`}>
+                        <Shield className="mt-0.5 h-4 w-4 flex-shrink-0 text-[var(--lagoon)]" aria-hidden="true" />
+                        <span className="font-medium">{service.caseStudy}</span>
                       </p>
-                    </div>                    
-                  </CardContent>
-                </Card>
-              </ScrollReveal>
-            ))}
+                    </div>
+
+                    <div className="grid gap-8 sm:grid-cols-2 lg:col-span-6 lg:pl-6">
+                      <div>
+                        <h4 className="mb-4 text-[14px] font-semibold">Key Features:</h4>
+                        <ul className="space-y-3">
+                          {service.features.map((feature, idx) => (
+                            <li key={idx} className="flex items-center gap-3 text-[15px]">
+                              <CheckCircle className="h-4 w-4 flex-shrink-0 text-[var(--lagoon)]" aria-hidden="true" />
+                              <span className="lx-muted">{feature}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div>
+                        <h4 className="mb-4 text-[14px] font-semibold">Expected Benefits:</h4>
+                        <ul className="space-y-3">
+                          {service.benefits.map((benefit, idx) => (
+                            <li key={idx} className="flex items-center gap-3 text-[15px]">
+                              <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[var(--cobalt)]" aria-hidden="true" />
+                              <span className="lx-muted">{benefit}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div className="sm:col-span-2">
+                        <h4 className="mb-4 text-[14px] font-semibold">Technologies:</h4>
+                        <div className="flex flex-wrap gap-2">
+                          {service.technologies.map((tech, idx) => (
+                            <span key={idx} className="lx-chip">{tech}</span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </ScrollReveal>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-blue-600 to-purple-600">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <ScrollReveal animation="slide-up" delay={200}>
-            <h2 className="text-4xl font-bold text-white mb-4">
+      {/* ── Finale ── */}
+      <section className="lx-section lx-dark lx-grain overflow-hidden">
+        <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 aspect-square w-[min(900px,130vw)] -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ background: "radial-gradient(closest-side, rgba(27,191,174,.2), rgba(37,99,235,.12) 50%, transparent 72%)" }} />
+        <div className="lx-wrap relative text-center">
+          <ScrollReveal>
+            <h2 className="lx-display lx-titanium mx-auto mb-8 max-w-[14ch] !text-[clamp(2.5rem,6.5vw,5.25rem)]">
               Ready to Transform Your Business?
             </h2>
           </ScrollReveal>
-          
-          <ScrollReveal animation="slide-up" delay={400}>
-            <p className="text-xl text-white/90 max-w-2xl mx-auto mb-8">
+          <ScrollReveal delay={120}>
+            <p className="lx-lede mx-auto mb-12 max-w-[48ch]">
               Let&apos;s discuss how our services can drive your digital transformation and deliver measurable results.
             </p>
           </ScrollReveal>
-          
-          <ScrollReveal animation="slide-up" delay={600}>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                size="lg"
-                onClick={triggerCalendlyPopup}
-                className="bg-white text-blue-900 hover:bg-blue-50 px-8 py-3 text-lg font-semibold"
-              >
-                Schedule Consultation
-                <ArrowRight className="ml-2 w-5 h-5" />
-              </Button>
-            </div>
+          <ScrollReveal delay={240} className="lx-actions">
+            <button type="button" onClick={triggerCalendlyPopup} className="lx-btn lx-btn--light">
+              Schedule Consultation
+              <ArrowRight aria-hidden="true" />
+            </button>
           </ScrollReveal>
         </div>
       </section>

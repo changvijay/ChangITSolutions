@@ -5,76 +5,62 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-foreground text-background py-12" aria-label="Site footer">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-8">
+    <footer className="lx-paper text-[13px] leading-[1.5] text-[#6e6e73]" aria-label="Site footer">
+      <div className="lx-wrap pb-10 pt-16">
+        <div className="grid grid-cols-1 gap-10 border-b border-black/10 pb-12 md:grid-cols-12">
           {/* Company Info */}
-          <div>
-            <Link href="/" aria-label="Chang Groups IT Solutions — Home">
-              <h3 className="text-2xl font-bold mb-4 hover:opacity-80 transition-opacity">Chang Groups</h3>
+          <div className="md:col-span-5">
+            <Link href="/" aria-label="Chang IT Solutions — Home" className="inline-block rounded">
+              <h3 className="font-display mb-3 text-[28px] font-semibold tracking-[-0.03em] text-[#1d1d1f] transition-opacity hover:opacity-70">
+                Chang IT Solutions
+              </h3>
             </Link>
-            <p className="text-background/80 mb-4 leading-relaxed">
+            <p className="max-w-[40ch] text-[15px] leading-relaxed">
               Custom software development company specializing in CRM systems, ERP platforms, and innovative web applications that accelerate business growth.
             </p>
           </div>
 
           {/* Quick Links */}
-          <nav aria-label="Footer services navigation">
-            <h4 className="text-lg font-semibold mb-4">Services</h4>
-            <ul className="space-y-2 text-background/80">
-              <li>
-                <Link href="/Services" className="hover:text-background transition-colors">
-                  Custom CRM Development
-                </Link>
-              </li>
-              <li>
-                <Link href="/Services" className="hover:text-background transition-colors">
-                  ERP System Solutions
-                </Link>
-              </li>
-              <li>
-                <Link href="/Services" className="hover:text-background transition-colors">
-                  Web Application Development
-                </Link>
-              </li>
-              <li>
-                <Link href="/Services" className="hover:text-background transition-colors">
-                  AI & API Integration
-                </Link>
-              </li>
-              <li>
-                <Link href="/About" className="hover:text-background transition-colors">
-                  About Us
-                </Link>
-              </li>
-              <li>
-                <Link href="/Contact" className="hover:text-background transition-colors">
-                  Contact Us
-                </Link>
-              </li>
+          <nav aria-label="Footer services navigation" className="md:col-span-3">
+            <h4 className="mb-4 text-[13px] font-semibold text-[#1d1d1f]">Services</h4>
+            <ul className="space-y-2.5">
+              {[
+                { href: "/Services", label: "Custom CRM Development" },
+                { href: "/Services", label: "ERP System Solutions" },
+                { href: "/Services", label: "Web Application Development" },
+                { href: "/Services", label: "AI & API Integration" },
+                { href: "/About", label: "About Us" },
+                { href: "/Contact", label: "Contact Us" },
+              ].map((l) => (
+                <li key={l.label}>
+                  <Link href={l.href} className="transition-colors hover:text-[#1d1d1f] hover:underline underline-offset-4">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </nav>
 
           {/* Contact Info */}
-          <div>
-            <h4 className="text-lg font-semibold mb-4">Contact Us</h4>
+          <div className="md:col-span-4">
+            <h4 className="mb-4 text-[13px] font-semibold text-[#1d1d1f]">Contact Us</h4>
             <address className="not-italic">
-              <ul className="space-y-3 text-background/80">
+              <ul className="space-y-3">
                 <li className="flex items-center gap-3">
-                  <Mail className="w-5 h-5 flex-shrink-0" aria-hidden="true" />
+                  <Mail className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
                   <a
                     href="mailto:info@changtechs.com"
-                    className="hover:text-background transition-colors"
+                    className="transition-colors hover:text-[#1d1d1f]"
                     aria-label="Email us at info@changtechs.com"
                   >
                     info@changtechs.com
                   </a>
                 </li>
                 <li className="flex items-center gap-3">
-                  <Phone className="w-5 h-5 flex-shrink-0" aria-hidden="true" />
+                  <Phone className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
                   <a
                     href="tel:+917010747878"
-                    className="hover:text-background transition-colors"
+                    className="transition-colors hover:text-[#1d1d1f]"
                     aria-label="Call us at +91 7010747878"
                   >
                     +91 7010747878
@@ -86,15 +72,13 @@ const Footer = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-background/20 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-background/70 text-sm">
-          <p>
-            &copy; {currentYear} Chang Groups IT Solutions. All rights reserved.
-          </p>
+        <div className="flex flex-col items-start justify-between gap-4 pt-6 sm:flex-row sm:items-center">
+          <p>&copy; {currentYear} Chang IT Solutions. All rights reserved.</p>
           <nav aria-label="Footer legal links" className="flex gap-6">
-            <Link href="/privacy-policy" className="hover:text-background transition-colors">
+            <Link href="/privacy-policy" className="transition-colors hover:text-[#1d1d1f]">
               Privacy Policy
             </Link>
-            <Link href="/terms-of-service" className="hover:text-background transition-colors">
+            <Link href="/terms-of-service" className="transition-colors hover:text-[#1d1d1f]">
               Terms of Service
             </Link>
           </nav>
@@ -105,4 +89,3 @@ const Footer = () => {
 };
 
 export default Footer;
-

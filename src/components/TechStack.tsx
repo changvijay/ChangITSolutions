@@ -1,4 +1,4 @@
-import { Card, CardContent } from "@/components/ui/card";
+import { ScrollReveal } from "@/components/ScrollReveal";
 
 const technologies = [
   { name: "React", category: "Frontend" },
@@ -11,39 +11,34 @@ const technologies = [
   { name: "GraphQL", category: "API" },
 ];
 
+/** A ruled index of the stack: big names, quiet categories, lit in sequence as they enter. */
 const TechStack = () => {
   return (
-    <section className="py-24 bg-gradient-subtle">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-4">
-            Technology Stack
-          </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+    <section className="lx-section lx-paper">
+      <div className="lx-wrap">
+        <ScrollReveal className="lx-intro">
+          <h2 className="lx-h2 mb-6">Technology Stack</h2>
+          <p className="lx-lede mx-auto max-w-[48ch]">
             We use cutting-edge technologies to build scalable, performant applications
           </p>
-        </div>
+        </ScrollReveal>
 
-        <div className="max-w-5xl mx-auto">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-            {technologies.map((tech, index) => (
-              <Card 
-                key={index}
-                className="group hover:shadow-primary transition-all duration-300 border-border hover:border-primary/50 animate-scale-in"
-                style={{ animationDelay: `${index * 0.05}s` }}
-              >
-                <CardContent className="p-6 text-center">
-                  <div className="text-lg font-semibold text-foreground mb-1 group-hover:text-primary transition-colors">
-                    {tech.name}
-                  </div>
-                  <div className="text-sm text-muted-foreground">
-                    {tech.category}
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
+        <ul className="mx-auto grid max-w-[1000px] grid-cols-1 border-t border-black/10 sm:grid-cols-2">
+          {technologies.map((tech, index) => (
+            <ScrollReveal
+              as="li"
+              key={tech.name}
+              animation="fade"
+              delay={index * 60}
+              className="group flex items-baseline justify-between gap-6 border-b border-black/10 py-6 sm:odd:pr-8 sm:even:pl-8"
+            >
+              <span className="font-display text-[clamp(1.75rem,3.4vw,2.5rem)] font-bold tracking-[-0.035em] transition-colors duration-500 group-hover:text-[var(--cobalt)]">
+                {tech.name}
+              </span>
+              <span className="lx-muted text-[14px]">{tech.category}</span>
+            </ScrollReveal>
+          ))}
+        </ul>
       </div>
     </section>
   );
